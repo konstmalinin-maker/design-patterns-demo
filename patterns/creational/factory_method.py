@@ -1,6 +1,7 @@
 """Factory Method: choose the concrete product without changing delivery code."""
 from abc import ABC, abstractmethod
 from collections.abc import Callable
+from typing import ClassVar
 
 
 class Notification(ABC):
@@ -51,7 +52,7 @@ class PushCreator(NotificationCreator):
 
 class NotificationFactory:
     """Registry for runtime selection of a concrete Factory Method creator."""
-    _registry: dict[str, Callable[[], NotificationCreator]] = {
+    _registry: ClassVar[dict[str, Callable[[], NotificationCreator]]] = {
         "email": EmailCreator, "sms": SMSCreator, "push": PushCreator,
     }
 
