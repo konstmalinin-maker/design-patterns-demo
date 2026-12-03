@@ -5,8 +5,9 @@ import pytest
 
 from patterns.behavioral.observer import OrderEvents, OrderPaid
 from patterns.behavioral.strategy import DeliveryCalculator, ExpressShipping, StandardShipping
+from patterns.creational.payment_factory import CashPaymentCreator, StripePaymentCreator
 from patterns.structural.adapter import StripeAPI
-from src.checkout import CashPaymentCreator, Checkout, StripePaymentCreator
+from src.checkout import Checkout
 
 
 def test_order_uses_factory_adapter_strategy_and_observer():

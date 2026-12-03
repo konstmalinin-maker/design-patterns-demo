@@ -26,14 +26,14 @@ def test_converts_to_minor_units(price, cents):
 @pytest.mark.parametrize("price", [0, -1, float("nan"), float("inf")])
 def test_rejects_bad_price_without_charging(price):
     sdk = Mock(spec=StripeAPI)
-    with pytest.raises(ValueError, match="конечной и положительной"):
+    with pytest.raises(ValueError, match="^Сумма должна быть конечной и положительной$"):
         StripeAdapter(sdk).pay(price)
     sdk.charge.assert_not_called()
 
 
 def test_rejects_amount_rounding_below_a_kopeck():
     sdk = Mock(spec=StripeAPI)
-    with pytest.raises(ValueError, match="меньше копейки"):
+    with pytest.raises(ValueError, match="^Сумма после округления меньше копейки$"):
         StripeAdapter(sdk).pay(Decimal("0.004"))
     sdk.charge.assert_not_called()
 

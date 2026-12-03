@@ -1,12 +1,10 @@
 """Order workflow composes Factory Method, Adapter, Strategy and Observer."""
-from collections.abc import Callable
 from dataclasses import dataclass
 from decimal import Decimal
 
 from patterns.behavioral.observer import OrderEvents, OrderPaid
 from patterns.behavioral.strategy import DeliveryCalculator
-from patterns.creational.payment_factory import Payment, PaymentCreator
-from patterns.structural.adapter import ChargeAPI, StripeAdapter
+from patterns.creational.payment_factory import PaymentCreator
 
 
 @dataclass(frozen=True)
@@ -14,24 +12,6 @@ class PaymentReceipt:
     amount: Decimal
     shipping: Decimal
     message: str
-
-
-class StripePaymentCreator(PaymentCreator):
-    def __init__(self, sdk_factory: Callable[[], ChargeAPI]):
-        self.sdk_factory = sdk_factory
-
-    def create_payment(self) -> Payment:
-        return StripeAdapter(self.sdk_factory())
-
-
-class CashOnDelivery:
-    def pay(self, amount: Decimal) -> str:
-        return f"Наложенный платёж: {amount:.2f} RUB при получении"
-
-
-class CashPaymentCreator(PaymentCreator):
-    def create_payment(self) -> Payment:
-        return CashOnDelivery()
 
 
 class Checkout:

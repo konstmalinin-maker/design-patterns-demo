@@ -10,8 +10,9 @@ from patterns.behavioral.strategy import (
     StandardShipping,
 )
 from patterns.creational.factory_method import NotificationFactory
+from patterns.creational.payment_factory import CashPaymentCreator, StripePaymentCreator
 from patterns.structural.adapter import StripeAPI
-from src.checkout import CashPaymentCreator, Checkout, StripePaymentCreator
+from src.checkout import Checkout
 
 SHIPPING = {"standard": StandardShipping, "express": ExpressShipping, "pickup": PickupShipping}
 
