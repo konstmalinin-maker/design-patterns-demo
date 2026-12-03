@@ -4,7 +4,7 @@ from patterns.behavioral.observer import OrderEvents, OrderPaid
 
 
 def test_subscription_and_unsubscription():
-    event = OrderPaid("order-1", Decimal("1150"))
+    event = OrderPaid("order-1", Decimal(1150))
     primary, secondary = [], []
     subject = OrderEvents()
     subject.subscribe(primary.append)
@@ -17,7 +17,7 @@ def test_subscription_and_unsubscription():
     assert primary == [event, event]
     assert secondary == [event]
     assert event.order_id == "order-1"
-    assert event.amount == Decimal("1150")
+    assert event.amount == Decimal(1150)
 
 
 def test_changes_apply_on_next_notification():

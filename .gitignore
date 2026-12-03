@@ -6,3 +6,6 @@ __pycache__/
 .coverage*
 mutants/
 .coverage.json
+.mutation-*
+.evidence-work/
+handoff/
