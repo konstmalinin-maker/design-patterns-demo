@@ -8,3 +8,4 @@ mutants/
 .coverage.json
 .mutation-*
 .evidence-work/
+handoff/
